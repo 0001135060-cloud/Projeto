@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Escola Futuro Brilhante</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="home.html">
+                <i class="fas fa-school me-2"></i>Escola Futuro Brilhante
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="home.html"><i class="fas fa-home me-1"></i> Início</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cadastrar.html"><i class="fas fa-plus-circle me-1"></i> Cadastrar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="agendar.html"><i class="fas fa-calendar-alt me-1"></i> Agendar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="relatorios.html"><i class="fas fa-chart-bar me-1"></i> Relatórios</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user me-1"></i> Administrador
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i> Configurações</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i> Meu Perfil</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="index.html"><i class="fas fa-sign-out-alt me-2"></i> Sair</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Carousel -->
+    <div id="schoolCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#schoolCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#schoolCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#schoolCarousel" data-bs-slide-to="2"></button>
+            <button type="button" data-bs-target="#schoolCarousel" data-bs-slide-to="3"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <div class="carousel-image carousel-1"></div>
+                <div class="carousel-caption">
+                    <h3>Bem-vindo à Escola Futuro Brilhante</h3>
+                    <p>Educação de qualidade desde 1985</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="carousel-image carousel-2"></div>
+                <div class="carousel-caption">
+                    <h3>Infraestrutura Moderna</h3>
+                    <p>Salas equipadas com tecnologia de ponta</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="carousel-image carousel-3"></div>
+                <div class="carousel-caption">
+                    <h3>Ambiente de Aprendizado</h3>
+                    <p>Espaços planejados para o desenvolvimento integral</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="carousel-image carousel-4"></div>
+                <div class="carousel-caption">
+                    <h3>Comunidade Ativa</h3>
+                    <p>Mais de 1.200 alunos e 150 colaboradores</p>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#schoolCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#schoolCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-4">Sistema de Gestão de Salas</h1>
+            <p class="lead mb-4">Bem-vindo, Administrador! Otimize o gerenciamento dos espaços da escola</p>
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="input-group input-group-lg">
+                        <input type="text" class="form-control" placeholder="Pesquisar salas disponíveis...">
+                        <button class="btn btn-light" type="button">
+                            <i class="fas fa-search"></i> Buscar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Alertas -->
+        <div id="alertContainer"></div>
+
+        <!-- Dashboard Cards -->
+        <div class="row mb-5">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-number">24</div>
+                    <div class="stat-label">Salas Disponíveis</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-number">156</div>
+                    <div class="stat-label">Agendamentos Hoje</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-number">42</div>
+                    <div class="stat-label">Colaboradores Ativos</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-number">87%</div>
+                    <div class="stat-label">Taxa de Ocupação</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Funcionalidades -->
+        <div class="row mb-5">
+            <div class="col-md-4">
+                <div class="card dashboard-card">
+                    <div class="card-body text-center">
+                        <div class="dashboard-icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <h5 class="card-title">Cadastrar</h5>
+                        <p class="card-text">Cadastre salas e colaboradores no sistema para gerenciar os agendamentos.</p>
+                        <a href="cadastrar.html" class="btn btn-primary">Acessar</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card dashboard-card">
+                    <div class="card-body text-center">
+                        <div class="dashboard-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h5 class="card-title">Agendar</h5>
+                        <p class="card-text">Consulte salas disponíveis e faça agendamentos para os períodos desejados.</p>
+                        <a href="agendar.html" class="btn btn-primary">Acessar</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card dashboard-card">
+                    <div class="card-body text-center">
+                        <div class="dashboard-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h5 class="card-title">Relatórios</h5>
+                        <p class="card-text">Acompanhe a utilização das salas através de relatórios detalhados.</p>
+                        <a href="relatorios.html" class="btn btn-primary">Acessar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Salas Disponíveis -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="fas fa-door-open me-2"></i>Salas Disponíveis Hoje</h5>
+                        <a href="agendar.html" class="btn btn-sm btn-light">Ver Todas</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Sala</th>
+                                        <th>Capacidade</th>
+                                        <th>Recursos</th>
+                                        <th>Manhã</th>
+                                        <th>Tarde</th>
+                                        <th>Noite</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Sala 101</td>
+                                        <td>30 pessoas</td>
+                                        <td>Projetor, Ar Condicionado</td>
+                                        <td><span class="badge badge-status status-disponivel">Disponível</span></td>
+                                        <td><span class="badge badge-status status-ocupada">Ocupada</span></td>
+                                        <td><span class="badge badge-status status-disponivel">Disponível</span></td>
+                                        <td>
+                                            <a href="agendar.html" class="btn btn-sm btn-success">
+                                                <i class="fas fa-calendar-plus"></i> Agendar
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sala 201</td>
+                                        <td>25 pessoas</td>
+                                        <td>Computadores, Internet</td>
+                                        <td><span class="badge badge-status status-reservada">Reservada</span></td>
+                                        <td><span class="badge badge-status status-disponivel">Disponível</span></td>
+                                        <td><span class="badge badge-status status-ocupada">Ocupada</span></td>
+                                        <td>
+                                            <a href="agendar.html" class="btn btn-sm btn-success">
+                                                <i class="fas fa-calendar-plus"></i> Agendar
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sala 301</td>
+                                        <td>100 pessoas</td>
+                                        <td>Projetor, Som, Palco</td>
+                                        <td><span class="badge badge-status status-ocupada">Ocupada</span></td>
+                                        <td><span class="badge badge-status status-disponivel">Disponível</span></td>
+                                        <td><span class="badge badge-status status-disponivel">Disponível</span></td>
+                                        <td>
+                                            <a href="agendar.html" class="btn btn-sm btn-success">
+                                                <i class="fas fa-calendar-plus"></i> Agendar
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sobre a Escola -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Sobre a Escola Futuro Brilhante</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <p>A <strong>Escola Futuro Brilhante</strong> é uma instituição de ensino comprometida com a excelência educacional desde sua fundação em 1985. Localizada em um campus de 20.000 m², oferecemos educação de qualidade desde o ensino fundamental até o ensino médio.</p>
+                                <p>Nossa missão é proporcionar uma formação integral aos estudantes, desenvolvendo não apenas conhecimentos acadêmicos, mas também valores éticos, habilidades socioemocionais e preparação para os desafios do futuro.</p>
+                                <p>Com mais de 1.200 alunos e 150 colaboradores, contamos com infraestrutura moderna que inclui:</p>
+                                <ul>
+                                    <li>24 salas de aula (101-108, 201-208, 301-308)</li>
+                                    <li>4 laboratórios de ciências e informática</li>
+                                    <li>Biblioteca com mais de 15.000 volumes</li>
+                                    <li>Auditório para 200 pessoas</li>
+                                    <li>Quadras poliesportivas e campo de futebol</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card bg-light">
+                                    <div class="card-body text-center">
+                                        <h6>Contato</h6>
+                                        <p><i class="fas fa-map-marker-alt me-2"></i> Rua da Educação, 123<br>Bairro do Conhecimento<br>São Paulo - SP</p>
+                                        <p><i class="fas fa-phone me-2"></i> (11) 3456-7890</p>
+                                        <p><i class="fas fa-envelope me-2"></i> contato@futurobrilhante.com.br</p>
+                                        <hr>
+                                        <h6>Horário de Funcionamento</h6>
+                                        <p>Segunda a Sexta: 7h às 22h<br>Sábado: 8h às 12h</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Escola Futuro Brilhante</h5>
+                    <p>Educação de qualidade para um futuro promissor desde 1985.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Links Rápidos</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="home.html" class="text-white">Início</a></li>
+                        <li><a href="cadastrar.html" class="text-white">Cadastrar</a></li>
+                        <li><a href="agendar.html" class="text-white">Agendar</a></li>
+                        <li><a href="relatorios.html" class="text-white">Relatórios</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contato</h5>
+                    <address class="text-white">
+                        <i class="fas fa-map-marker-alt me-2"></i> Rua da Educação, 123<br>
+                        São Paulo - SP<br>
+                        <i class="fas fa-phone me-2"></i> (11) 3456-7890<br>
+                        <i class="fas fa-envelope me-2"></i> contato@futurobrilhante.com.br
+                    </address>
+                </div>
+            </div>
+            <hr class="bg-white">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2025 Escola Futuro Brilhante. Todos os direitos reservados.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Sistema de Gestão de Salas v2.1</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

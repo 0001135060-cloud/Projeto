@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendar - Escola Futuro Brilhante</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="home.html">
+                <i class="fas fa-school me-2"></i>Escola Futuro Brilhante
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html"><i class="fas fa-home me-1"></i> Início</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cadastrar.html"><i class="fas fa-plus-circle me-1"></i> Cadastrar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="agendar.html"><i class="fas fa-calendar-alt me-1"></i> Agendar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="relatorios.html"><i class="fas fa-chart-bar me-1"></i> Relatórios</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user me-1"></i> Administrador
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i> Configurações</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i> Meu Perfil</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="index.html"><i class="fas fa-sign-out-alt me-2"></i> Sair</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <h2 class="mb-4"><i class="fas fa-calendar-alt me-2"></i>Agendamento de Salas</h2>
+        
+        <div id="alertContainer"></div>
+
+        <div class="row">
+            <!-- Filtros -->
+            <div class="col-md-4">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-filter me-2"></i>Filtros de Busca</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="formFiltros">
+                            <div class="mb-3">
+                                <label for="dataAgendamento" class="form-label">Data</label>
+                                <input type="date" class="form-control" id="dataAgendamento">
+                            </div>
+                            <div class="mb-3">
+                                <label for="periodo" class="form-label">Período</label>
+                                <select class="form-select" id="periodo">
+                                    <option value="">Todos os períodos</option>
+                                    <option value="manha">Manhã (7h-12h)</option>
+                                    <option value="tarde">Tarde (13h-18h)</option>
+                                    <option value="noite">Noite (19h-22h)</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="capacidadeMinima" class="form-label">Capacidade Mínima</label>
+                                <input type="number" class="form-control" id="capacidadeMinima" placeholder="Ex: 20">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Recursos</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="projetor" id="filtroProjetor">
+                                    <label class="form-check-label" for="filtroProjetor">Projetor</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="ar-condicionado" id="filtroAr">
+                                    <label class="form-check-label" for="filtroAr">Ar Condicionado</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="computadores" id="filtroComputadores">
+                                    <label class="form-check-label" for="filtroComputadores">Computadores</label>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-search me-2"></i>Buscar Salas
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Meus Agendamentos -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-list me-2"></i>Meus Agendamentos</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="listaMeusAgendamentos">
+                            <!-- Lista de agendamentos será preenchida via JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lista de Salas -->
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="fas fa-door-open me-2"></i>Salas Disponíveis</h5>
+                        <span class="badge bg-primary" id="contadorSalas">0 salas encontradas</span>
+                    </div>
+                    <div class="card-body">
+                        <div id="listaSalasDisponiveis" class="row">
+                            <!-- Cards de salas serão preenchidos via JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Agendamento -->
+    <div class="modal fade" id="modalAgendamento" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Agendar Sala</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formAgendamento">
+                        <input type="hidden" id="salaId">
+                        <div class="mb-3">
+                            <label class="form-label">Sala Selecionada</label>
+                            <p class="form-control-plaintext" id="salaSelecionada"></p>
+                        </div>
+                        <div class="mb-3">
+                            <label for="dataReserva" class="form-label">Data da Reserva *</label>
+                            <input type="date" class="form-control" id="dataReserva" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Período *</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="periodoReserva" id="periodoManha" value="manha" required>
+                                <label class="form-check-label" for="periodoManha">Manhã (7h-12h)</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="periodoReserva" id="periodoTarde" value="tarde">
+                                <label class="form-check-label" for="periodoTarde">Tarde (13h-18h)</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="periodoReserva" id="periodoNoite" value="noite">
+                                <label class="form-check-label" for="periodoNoite">Noite (19h-22h)</label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="finalidade" class="form-label">Finalidade *</label>
+                            <textarea class="form-control" id="finalidade" rows="3" placeholder="Descreva a finalidade do uso da sala..." required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="participantes" class="form-label">Número de Participantes</label>
+                            <input type="number" class="form-control" id="participantes" min="1">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="confirmarAgendamento()">
+                        <i class="fas fa-calendar-check me-2"></i>Confirmar Agendamento
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Escola Futuro Brilhante</h5>
+                    <p>Educação de qualidade para um futuro promissor desde 1985.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Links Rápidos</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="home.html" class="text-white">Início</a></li>
+                        <li><a href="cadastrar.html" class="text-white">Cadastrar</a></li>
+                        <li><a href="agendar.html" class="text-white">Agendar</a></li>
+                        <li><a href="relatorios.html" class="text-white">Relatórios</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contato</h5>
+                    <address class="text-white">
+                        <i class="fas fa-map-marker-alt me-2"></i> Rua da Educação, 123<br>
+                        São Paulo - SP<br>
+                        <i class="fas fa-phone me-2"></i> (11) 3456-7890<br>
+                        <i class="fas fa-envelope me-2"></i> contato@futurobrilhante.com.br
+                    </address>
+                </div>
+            </div>
+            <hr class="bg-white">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2025 Escola Futuro Brilhante. Todos os direitos reservados.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Sistema de Gestão de Salas v2.1</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

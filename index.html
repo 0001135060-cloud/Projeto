@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Escola Futuro Brilhante</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="login-body">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="school-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h2>Escola Futuro Brilhante</h2>
+                <p>Sistema de Gestão de Salas Inteligente</p>
+            </div>
+
+            <div id="alertContainer"></div>
+
+            <div class="access-buttons" id="userSelection">
+                <button class="btn access-btn access-btn-primary" onclick="showAdminLogin()">
+                    <i class="fas fa-user-shield fa-lg"></i>
+                    Acesso Administrador
+                </button>
+                
+                <button class="btn access-btn access-btn-outline" onclick="showUserLogin()">
+                    <i class="fas fa-user-tie fa-lg"></i>
+                    Acesso Colaborador
+                </button>
+            </div>
+
+            <hr class="my-4" id="selectionDivider">
+
+            <!-- Formulário Admin -->
+            <div id="adminLogin" class="login-form" style="display: none;">
+                <div class="form-header">
+                    <h5>Área Administrativa</h5>
+                    <p class="text-muted">Acesso restrito à equipe administrativa</p>
+                </div>
+                <form id="formAdminLogin">
+                    <div class="mb-3">
+                        <label for="adminEmail" class="form-label">E-mail Institucional</label>
+                        <input type="email" class="form-control" id="adminEmail" placeholder="admin@escola.com.br" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="adminPassword" class="form-label">Senha de Acesso</label>
+                        <input type="password" class="form-control" id="adminPassword" placeholder="••••••••" required>
+                    </div>
+                    <div class="d-grid mb-3">
+                        <button type="submit" class="btn btn-submit">
+                            <i class="fas fa-sign-in-alt me-2"></i>Acessar Painel Admin
+                        </button>
+                    </div>
+                </form>
+                <div class="text-center">
+                    <a href="#" class="back-link" onclick="showUserSelection()">
+                        <i class="fas fa-arrow-left me-1"></i>Voltar para seleção
+                    </a>
+                </div>
+            </div>
+
+            <!-- Formulário Usuário -->
+            <div id="userLogin" class="login-form" style="display: none;">
+                <div class="form-header">
+                    <h5>Área do Colaborador</h5>
+                    <p class="text-muted">Acesso para professores e equipe</p>
+                </div>
+                <form id="formUserLogin">
+                    <div class="mb-3">
+                        <label for="userEmail" class="form-label">E-mail Institucional</label>
+                        <input type="email" class="form-control" id="userEmail" placeholder="seu.email@escola.com.br" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="userPassword" class="form-label">Senha de Acesso</label>
+                        <input type="password" class="form-control" id="userPassword" placeholder="••••••••" required>
+                    </div>
+                    <div class="d-grid mb-3">
+                        <button type="submit" class="btn btn-submit">
+                            <i class="fas fa-sign-in-alt me-2"></i>Acessar Sistema
+                        </button>
+                    </div>
+                </form>
+                <div class="text-center">
+                    <a href="#" class="back-link" onclick="showUserSelection()">
+                        <i class="fas fa-arrow-left me-1"></i>Voltar para seleção
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-top">
+                <p class="text-center text-muted mb-2">
+                    <small>Problemas de acesso?</small>
+                </p>
+                <p class="text-center mb-0">
+                    <a href="mailto:suporte@futurobrilhante.com.br" class="text-primary text-decoration-none">
+                        <i class="fas fa-life-ring me-1"></i>Contate o suporte técnico
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="login-footer">
+        <div class="container">
+            <p class="mb-0">
+                &copy; 2025 Escola Futuro Brilhante - Sistema de Gestão de Salas v2.1
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
